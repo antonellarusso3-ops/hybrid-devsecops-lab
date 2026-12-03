@@ -40,29 +40,5 @@ The infrastructure is provisioned via **Terraform** and segmented across three i
 | **VLAN 20** — *Windows Infrastructure* | **Windows Server 2022 Core**, **Sysmon**, **Grafana Alloy**, **Windows Exporter** | CIS-hardened Active Directory / Member servers, host firewall enforcement, deep endpoint telemetry, and metrics/log forwarding. |
 | **VLAN 30** — *Observability & SOC* | **Prometheus**, **Loki**, **Grafana**, **Alertmanager** | Centralized metrics scraping, log aggregation, security dashboards, and automated alert routing. |
 
----
-
-## Repository Structure
-
-```text
-hybrid-devsecops-lab/
-├── README.it.md
-├── README.md
-├── terraform/
-│   ├── providers.tf
-│   ├── variables.tf
-│   ├── terraform.tfvars          
-│   ├── main.tf
-│   └── outputs.tf
-└── ansible/
-    ├── inventory.ini
-    ├── playbook-observability.yml # Deploy Prometheus, Loki, Grafana, Alertmanager (VLAN 30)
-    ├── playbook-talos.yml         # Configuration Talos, Cilium e Tetragon (VLAN 10)
-    ├── playbook-windows-sec.yml   # Hardening CIS, Firewall, Sysmon, Alloy, Exporter (VLAN 20)
-    └── files/
-        ├── prometheus.yml
-        ├── alertmanager.yml
-        ├── sysmonconfig.xml
-        └── config.alloy
- ```       
+---     
 ![Hybrid DevSecOps & Unified Observability Architecture](./docs/lab-enterprise.jpeg)
