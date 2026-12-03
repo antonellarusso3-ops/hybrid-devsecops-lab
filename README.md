@@ -27,7 +27,7 @@ This lab translates the core security principles of a cloud-native Kubernetes st
 | **Centralized Log Shipping** | **Loki** (Promtail / Alloy) | **Grafana Alloy -> Loki** | Real-time shipping of Windows `Security` and `Microsoft-Windows-Sysmon/Operational` event logs. |
 | **Metrics & Dashboards** | **Prometheus + Grafana** | **windows_exporter -> Prometheus + Grafana** | Unified performance and security dashboards alongside Linux/Kubernetes nodes. |
 
----
+
 ---
 
 ## Architecture & Network Segmentation
