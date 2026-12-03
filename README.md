@@ -1,5 +1,4 @@
 # Hybrid DevSecOps & Cloud-Native Security Lab: Automated Provisioning, Hardening & Unified Observability (Linux/Kubernetes + Windows Server)
-This project demonstrates an end-to-end **Infrastructure as Code (IaC)** and **DevSecOps** architecture designed to unify security controls, micro-segmentation, kernel-level telemetry, and observability across hybrid enterprise environments (**Talos Linux / Kubernetes** and **Windows Server**) into a single **Prometheus + Loki + Grafana** stack. An end-to-end **Infrastructure as Code (IaC)** and **Security Automation** laboratory running on **Proxmox VE**. This project automates the provisioning, network segmentation, security hardening, eBPF runtime enforcement, and centralized observability of a hybrid **Talos Linux (Kubernetes) + Windows Server 2022 Core** infrastructure.
 [![Terraform](https://img.shields.io/badge/IaC-Terraform-623CE4?style=flat-square&logo=terraform)](https://www.terraform.io/)
 [![Ansible](https://img.shields.io/badge/Config-Ansible-EE0000?style=flat-square&logo=ansible)](https://www.ansible.com/)
 [![Proxmox](https://img.shields.io/badge/Hypervisor-Proxmox_VE-E57000?style=flat-square&logo=proxmox)](https://www.proxmox.com/)
@@ -7,6 +6,8 @@ This project demonstrates an end-to-end **Infrastructure as Code (IaC)** and **D
 [![Observability](https://img.shields.io/badge/Observability-Prometheus_%7C_Loki_%7C_Grafana-F46800?style=flat-square&logo=grafana)](https://grafana.com/)
 
 > 🇮🇹 *[Leggi la documentazione in Italiano (README.it.md)](./README.it.md)*
+This project demonstrates an end-to-end **Infrastructure as Code (IaC)** and **DevSecOps** architecture designed to unify security controls, micro-segmentation, kernel-level telemetry, and observability across hybrid enterprise environments (**Talos Linux / Kubernetes** and **Windows Server**) into a single **Prometheus + Loki + Grafana** stack. An end-to-end **Infrastructure as Code (IaC)** and **Security Automation** laboratory running on **Proxmox VE**. This project automates the provisioning, network segmentation, security hardening, eBPF runtime enforcement, and centralized observability of a hybrid **Talos Linux (Kubernetes) + Windows Server 2022 Core** infrastructure.
+
 ---
 
 ## Architectural Concept
