@@ -22,20 +22,51 @@ L'obiettivo di questo laboratorio è tradurre i principi di sicurezza di uno sta
 
 ---
 
+# Hybrid DevSecOps & Cloud-Native Security Lab
+
+[![Terraform](https://img.shields.io/badge/IaC-Terraform-623CE4?style=flat-square&logo=terraform)](https://www.terraform.io/)
+[![Ansible](https://img.shields.io/badge/Config-Ansible-EE0000?style=flat-square&logo=ansible)](https://www.ansible.com/)
+[![Proxmox](https://img.shields.io/badge/Hypervisor-Proxmox_VE-E57000?style=flat-square&logo=proxmox)](https://www.proxmox.com/)
+[![Kubernetes](https://img.shields.io/badge/K8s-Talos_%7C_Cilium_%7C_Tetragon-326CE5?style=flat-square&logo=kubernetes)](https://www.talos.dev/)
+[![Observability](https://img.shields.io/badge/Observability-Prometheus_%7C_Loki_%7C_Grafana-F46800?style=flat-square&logo=grafana)](https://grafana.com/)
+
+> 🇬🇧 *[Read the English documentation (README.md)](./README.md)*
+
+Laboratorio completo di **Infrastructure as Code (IaC)** e **Security Automation** basato su **Proxmox VE**. Il progetto automatizza il provisioning, la segmentazione di rete, l'hardening dei sistemi, il monitoraggio runtime eBPF e l'osservabilità centralizzata di un'infrastruttura ibrida **Talos Linux (Kubernetes) + Windows Server 2022 Core**.
+
+---
+
+## Architettura e Segmentazione di Rete
+
+L'infrastruttura viene creata tramite **Terraform** e suddivisa su tre VLAN isolate, separando i workload containerizzati, i server Windows e lo stack di monitoraggio:
+
+| Segmento | Stack e Componenti | Responsabilità Principali |
+| :--- | :--- | :--- |
+| **VLAN 10** — *Cloud-Native / K8s* | **Talos Linux**, **Cilium CNI**, **Tetragon** | Cluster Kubernetes immutabile, networking eBPF, Network Policy Layer 7 e sicurezza runtime a livello kernel. |
+| **VLAN 20** — *Infrastruttura Windows* | **Windows Server 2022 Core**, **Sysmon**, **Grafana Alloy**, **Windows Exporter** | Server Windows hardened secondo standard CIS, regole firewall, telemetria avanzata degli endpoint e invio metriche/log. |
+| **VLAN 30** — *Observability & SOC* | **Prometheus**, **Loki**, **Grafana**, **Alertmanager** | Raccolta centralizzata delle metriche, aggregazione dei log, dashboard di sicurezza e gestione degli alert. |
+
+---
+
 ## Struttura del Repository
 
 ```text
 hybrid-devsecops-lab/
-├── README.md                          # Documentazione architetturale in inglese
-├── README.it.md                       # Documentazione architetturale in italiano
+├── README.it.md
+├── README.md
 ├── terraform/
-│   ├── providers.tf                   # Configurazione provider Proxmox VE (bpg/proxmox)
-│   ├── variables.tf                   # Variabili di rete, VLAN e risorse VM
-│   ├── main.tf                        # Provisioning automatico VM Windows + avvio Ansible
-│   └── outputs.tf                     # Esportazione indirizzi IP
+│   ├── providers.tf
+│   ├── variables.tf
+│   ├── terraform.tfvars          
+│   ├── main.tf
+│   └── outputs.tf
 └── ansible/
-    ├── inventory.ini                  # Inventario host target
-    ├── playbook-windows-sec.yml       # Hardening, Firewall, Sysmon, Alloy e Windows Exporter
+    ├── inventory.ini
+    ├── playbook-observability.yml # Deploy Prometheus, Loki, Grafana, Alertmanager (VLAN 30)
+    ├── playbook-talos.yml         # Configuration Talos, Cilium e Tetragon (VLAN 10)
+    ├── playbook-windows-sec.yml   # Hardening CIS, Firewall, Sysmon, Alloy, Exporter (VLAN 20)
     └── files/
-        ├── sysmonconfig.xml           # Regole kernel-level per Sysmon
-        └── config.alloy               # Configurazione pipeline Grafana Alloy verso Loki
+        ├── prometheus.yml
+        ├── alertmanager.yml
+        ├── sysmonconfig.xml
+        └── config.alloy
