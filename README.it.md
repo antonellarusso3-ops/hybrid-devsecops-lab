@@ -40,28 +40,4 @@ L'infrastruttura viene creata tramite **Terraform** e suddivisa su tre VLAN isol
 | **VLAN 30** — *Observability & SOC* | **Prometheus**, **Loki**, **Grafana**, **Alertmanager** | Raccolta centralizzata delle metriche, aggregazione dei log, dashboard di sicurezza e gestione degli alert. |
 
 ---
-
-## Struttura del Repository
-
-```text
-hybrid-devsecops-lab/
-├── README.it.md
-├── README.md
-├── terraform/
-│   ├── providers.tf
-│   ├── variables.tf
-│   ├── terraform.tfvars          
-│   ├── main.tf
-│   └── outputs.tf
-└── ansible/
-    ├── inventory.ini
-    ├── playbook-observability.yml # Deploy Prometheus, Loki, Grafana, Alertmanager (VLAN 30)
-    ├── playbook-talos.yml         # Configuration Talos, Cilium e Tetragon (VLAN 10)
-    ├── playbook-windows-sec.yml   # Hardening CIS, Firewall, Sysmon, Alloy, Exporter (VLAN 20)
-    └── files/
-        ├── prometheus.yml
-        ├── alertmanager.yml
-        ├── sysmonconfig.xml
-        └── config.alloy
-```
 ![Architettura Hybrid DevSecOps & Unified Observability](./docs/lab-enterprise.jpeg)
