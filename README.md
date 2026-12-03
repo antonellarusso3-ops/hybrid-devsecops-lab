@@ -69,5 +69,5 @@ hybrid-devsecops-lab/
         ├── alertmanager.yml
         ├── sysmonconfig.xml
         └── config.alloy
+ ```       
 ![Hybrid DevSecOps & Unified Observability Architecture](./docs/lab-enterprise.jpeg)
-        
