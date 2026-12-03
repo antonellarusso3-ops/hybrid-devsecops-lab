@@ -1,6 +1,13 @@
-# Hybrid DevSecOps Lab: Provisioning Automatizzato, Hardening e Osservabilità Unificata (Linux/Kubernetes + Windows Server)
+# Hybrid DevSecOps & Cloud-Native Security Lab: Provisioning Automatizzato, Hardening e Osservabilità Unificata (Linux/Kubernetes + Windows Server)
+[![Terraform](https://img.shields.io/badge/IaC-Terraform-623CE4?style=flat-square&logo=terraform)](https://www.terraform.io/)
+[![Ansible](https://img.shields.io/badge/Config-Ansible-EE0000?style=flat-square&logo=ansible)](https://www.ansible.com/)
+[![Proxmox](https://img.shields.io/badge/Hypervisor-Proxmox_VE-E57000?style=flat-square&logo=proxmox)](https://www.proxmox.com/)
+[![Kubernetes](https://img.shields.io/badge/K8s-Talos_%7C_Cilium_%7C_Tetragon-326CE5?style=flat-square&logo=kubernetes)](https://www.talos.dev/)
+[![Observability](https://img.shields.io/badge/Observability-Prometheus_%7C_Loki_%7C_Grafana-F46800?style=flat-square&logo=grafana)](https://grafana.com/)
 
-Questo progetto implementa un'architettura completa di **Infrastructure as Code (IaC)** e **DevSecOps** progettata per unificare sicurezza, micro-segmentazione di rete, telemetria a livello kernel e osservabilità tra ambienti aziendali ibridi (**Talos Linux / Kubernetes** e **Windows Server**) all'interno di un unico stack **Prometheus + Loki + Grafana**.
+> 🇬🇧 *[Read the English documentation (README.md)](./README.md)*
+> 
+Questo progetto implementa un'architettura completa di **Infrastructure as Code (IaC)** e **DevSecOps** progettata per unificare sicurezza, micro-segmentazione di rete, telemetria a livello kernel e osservabilità tra ambienti aziendali ibridi (**Talos Linux / Kubernetes** e **Windows Server**) all'interno di un unico stack **Prometheus + Loki + Grafana**. Laboratorio completo di **Infrastructure as Code (IaC)** e **Security Automation** basato su **Proxmox VE**. Il progetto automatizza il provisioning, la segmentazione di rete, l'hardening dei sistemi, il monitoraggio runtime eBPF e l'osservabilità centralizzata di un'infrastruttura ibrida **Talos Linux (Kubernetes) + Windows Server 2022 Core**.
 
 ---
 
@@ -19,20 +26,6 @@ L'obiettivo di questo laboratorio è tradurre i principi di sicurezza di uno sta
 | **Runtime Security Kernel-Level** | **Tetragon** (eBPF) | **Sysmon (Sysinternals)** | Visibilità a livello kernel su creazione processi, connessioni di rete e modifiche al registro di sistema. |
 | **Raccolta Log Centralizzata** | **Loki** (Promtail / Alloy) | **Grafana Alloy -> Loki** | Invio in tempo reale dei registri `Security` e `Microsoft-Windows-Sysmon/Operational` verso Loki. |
 | **Metriche & Dashboard** | **Prometheus + Grafana** | **windows_exporter -> Prometheus + Grafana** | Dashboard unificate di performance e sicurezza affiancate ai nodi Linux/Kubernetes. |
-
----
-
-# Hybrid DevSecOps & Cloud-Native Security Lab
-
-[![Terraform](https://img.shields.io/badge/IaC-Terraform-623CE4?style=flat-square&logo=terraform)](https://www.terraform.io/)
-[![Ansible](https://img.shields.io/badge/Config-Ansible-EE0000?style=flat-square&logo=ansible)](https://www.ansible.com/)
-[![Proxmox](https://img.shields.io/badge/Hypervisor-Proxmox_VE-E57000?style=flat-square&logo=proxmox)](https://www.proxmox.com/)
-[![Kubernetes](https://img.shields.io/badge/K8s-Talos_%7C_Cilium_%7C_Tetragon-326CE5?style=flat-square&logo=kubernetes)](https://www.talos.dev/)
-[![Observability](https://img.shields.io/badge/Observability-Prometheus_%7C_Loki_%7C_Grafana-F46800?style=flat-square&logo=grafana)](https://grafana.com/)
-
-> 🇬🇧 *[Read the English documentation (README.md)](./README.md)*
-
-Laboratorio completo di **Infrastructure as Code (IaC)** e **Security Automation** basato su **Proxmox VE**. Il progetto automatizza il provisioning, la segmentazione di rete, l'hardening dei sistemi, il monitoraggio runtime eBPF e l'osservabilità centralizzata di un'infrastruttura ibrida **Talos Linux (Kubernetes) + Windows Server 2022 Core**.
 
 ---
 
