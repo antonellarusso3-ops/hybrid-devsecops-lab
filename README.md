@@ -1,4 +1,4 @@
-# Hybrid DevSecOps & Cloud-Native Security Lab: Automated Provisioning, Hardening & Unified Observability (Linux/Kubernetes + Windows Server)
+# Hybrid DevSecOps & Cloud-Native Security Lab: Automated Provisioning, Hardening & Unified Observability (Talos Linux/Kubernetes + Windows Server)
 [![Terraform](https://img.shields.io/badge/IaC-Terraform-623CE4?style=flat-square&logo=terraform)](https://www.terraform.io/)
 [![Ansible](https://img.shields.io/badge/Config-Ansible-EE0000?style=flat-square&logo=ansible)](https://www.ansible.com/)
 [![Proxmox](https://img.shields.io/badge/Hypervisor-Proxmox_VE-E57000?style=flat-square&logo=proxmox)](https://www.proxmox.com/)
