@@ -70,3 +70,6 @@ hybrid-devsecops-lab/
         ├── alertmanager.yml
         ├── sysmonconfig.xml
         └── config.alloy
+
+<img width="2752" height="1536" alt="lab-enterprise" src="https://github.com/user-attachments/assets/c175cba0-ca1c-4b29-b9cf-12b5e7658439" />
+
